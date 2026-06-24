@@ -1,0 +1,32 @@
+### GET Teams Call
+GET http://localhost:4004/odata/v4/ipl/Teams
+Content-Type: application/json
+Accept: application/json
+
+### POST Teams Call
+POST http://localhost:4004/odata/v4/ipl/Teams
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "New Team",
+    "shortCode": "NT"
+}
+
+
+### Patch Teams Call
+PATCH http://localhost:4004/odata/v4/ipl/Teams('89323d6f-0893-42f9-a0ee-bc2f9d3ef6a0')
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "Mumbai INdians",
+    "shortCode": "MI"
+}
+
+
+
+### Patch Teams Call
+DELETE  http://localhost:4004/odata/v4/ipl/Teams('89323d6f-0893-42f9-a0ee-bc2f9d3ef6a0')
+Content-Type: application/json
+Accept: application/json
