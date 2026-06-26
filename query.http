@@ -1,10 +1,44 @@
 ### GET Teams Call
+GET http://localhost:4004/ipl/Teams?$filter=shortCode eq 'MI' or shortCode eq 'CSK'
+Content-Type: application/json
+Accept: application/json
+
+### GET Teams Call
+GET http://localhost:4004/ipl/Teams?$select=name
+Content-Type: application/json
+Accept: application/json
+
+### GET Teams Call
+GET http://localhost:4004/ipl/Teams?$expand=players
+Content-Type: application/json
+Accept: application/json
+
+### GET Teams Call
+GET http://localhost:4004/ipl/Teams?$orderby=shortCode
+Content-Type: application/json
+Accept: application/json
+
+
+### GET Teams Call
+GET http://localhost:4004/ipl/Teams/$count
+Content-Type: application/json
+Accept: application/json
+
+
+### GET Teams Call
+GET http://localhost:4004/ipl/Teams?$top=2&$skip=0
+Content-Type: application/json
+Accept: application/json
+
+
+
+### GET Teams Call
 GET http://localhost:4004/odata/v4/ipl/Teams
 Content-Type: application/json
 Accept: application/json
 
 ### POST Teams Call
-POST http://localhost:4004/odata/v4/ipl/Teams
+POST http://localhost:4004/ipl/Teams
 Content-Type: application/json
 Accept: application/json
 
@@ -12,6 +46,21 @@ Accept: application/json
     "name": "New Team",
     "shortCode": "NT"
 }
+
+
+### POST Teams Call
+POST http://localhost:4004/ipl/finishMatch
+Content-Type: application/json
+Accept: application/json
+
+{
+    "matchId":"cccccccc-cccc-cccc-cccc-cccccccccc01"
+}
+
+### POST Teams Call
+GET http://localhost:4004/ipl/getMatchSummary(matchId=cccccccc-cccc-cccc-cccc-cccccccccc01)
+Content-Type: application/json
+Accept: application/json
 
 
 ### Patch Teams Call
