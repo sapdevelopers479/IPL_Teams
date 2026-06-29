@@ -43,8 +43,18 @@ Content-Type: application/json
 Accept: application/json
 
 {
-    "name": "New Team",
-    "shortCode": "NT"
+    "name": "Gujarat Titans",
+    "shortCode": "GT"
+}
+
+###
+### Create a Match
+POST http://localhost:4004/ipl/Matches
+Content-Type: application/json
+
+{
+    "team1_ID" : "61a441c5-c3d9-4808-8287-8f7ba6786e78",  
+    "team2_ID" : "d9b4f552-ec97-4835-b69a-528a5a0758bb"
 }
 
 

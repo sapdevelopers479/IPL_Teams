@@ -13,12 +13,17 @@
   "scripts": {
     "start": "cds-serve"
   },
-  "cds":{
+  "cds": {
     "requires": {
       "db": {
-        "kind": "sqlite",
-        "credentials": {
-          "database": "local.db"
+        "[development]": {
+          "kind": "sqlite",
+          "credentials": {
+            "database": "local.db"
+          }
+        },
+        "[production]": {
+          "kind": "hana"
         }
       }
     }

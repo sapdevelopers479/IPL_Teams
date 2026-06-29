@@ -1,7 +1,6 @@
 using ipl from '../db/schema';
 
-@protocol: ['odata-v4']
-service IPLService @(path: '/ipl') {
+service IPLService @(path: '/ipl', impl : 'srv/manage-match.js') {
 
   entity Teams        as projection on ipl.Teams;
   entity Players      as projection on ipl.Players;
