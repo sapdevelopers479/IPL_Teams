@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "dependencies": {
     "@cap-js/hana": "^2",
-    "@sap/cds": "^9"
+    "@sap/cds": "^9",
+    "@sap/xssec": "^4"
   },
   "devDependencies": {
     "@cap-js/sqlite": "^2.4",
@@ -24,6 +25,38 @@
         },
         "[production]": {
           "kind": "hana"
+        }
+      },
+      "auth": {
+        "[development]": {
+          "kind": "mocked",
+          "users": {
+            "Brijesh": {
+              "name": "Brijesh",
+              "password": "user",
+              "roles": ["IPLViewer"]
+            },
+            "TeamManager": {
+              "name": "TeamManager",
+              "password": "user",
+              "roles": [
+                "IPLViewer",
+                "IPLTeamManager"
+              ]
+            },
+            "ScoreKeeper": {
+              "name": "ScoreKeeper",
+              "password": "user",
+              "roles":[
+                "IPLScoreKeeper"
+              ]
+            }
+          }
+        }
+      },
+      "[production]": {
+        "auth": {
+          "kind": "xsuaa"
         }
       }
     }

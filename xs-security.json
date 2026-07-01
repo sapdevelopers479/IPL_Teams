@@ -1,0 +1,73 @@
+{
+  "xsappname": "ipl-teams-app",
+  "tenant-mode": "dedicated",
+  "description": "Security configuration for the IPL Teams CAP application",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.ViewTeams",
+      "description": "Read-only access to teams and players"
+    },
+    {
+      "name": "$XSAPPNAME.ManageTeams",
+      "description": "Create, update, and delete teams and players"
+    },
+    {
+      "name": "$XSAPPNAME.ViewMatches",
+      "description": "Read-only access to matches and player scores"
+    },
+    {
+      "name": "$XSAPPNAME.ManageMatches",
+      "description": "Create and manage matches, record player scores"
+    },
+    {
+      "name": "$XSAPPNAME.FinishMatch",
+      "description": "Invoke the finishMatch action to close an ongoing match"
+    },
+    {
+      "name": "$XSAPPNAME.Admin",
+      "description": "Full administrative access to all entities and actions"
+    }    
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "IPLViewer",
+      "description": "Spectator role — read-only access to teams, players, matches, and scores. Perfect for fans browsing the app.",
+      "scope-references": [
+        "$XSAPPNAME.ViewTeams",
+        "$XSAPPNAME.ViewMatches"
+      ]
+    },
+    {
+      "name": "IPLTeamManager",
+      "description": "Team Director role — manages team rosters (add/update/remove players) but cannot touch match data.",
+      "scope-references": [
+        "$XSAPPNAME.ViewTeams",
+        "$XSAPPNAME.ManageTeams",
+        "$XSAPPNAME.ViewMatches"
+      ]
+    },
+    {
+      "name": "IPLScoreKeeper",
+      "description": "On-field Scorer role — records live player scores and manages match information during a game.",
+      "scope-references": [
+        "$XSAPPNAME.ViewTeams",
+        "$XSAPPNAME.ViewMatches",
+        "$XSAPPNAME.ManageMatches"
+      ]
+    },
+    {
+      "name": "IPLAdmin",
+      "description": "League Commissioner role — unrestricted access to every entity, action, and function in the application.",
+      "scope-references": [
+        "$XSAPPNAME.ViewTeams",
+        "$XSAPPNAME.ManageTeams",
+        "$XSAPPNAME.ViewMatches",
+        "$XSAPPNAME.ManageMatches",
+        "$XSAPPNAME.FinishMatch",
+        "$XSAPPNAME.Admin"
+      ],
+      "attribute-references": []
+    }
+  ]
+}

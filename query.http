@@ -1,5 +1,6 @@
 ### GET Teams Call
 GET http://localhost:4004/ipl/Teams?$filter=shortCode eq 'MI' or shortCode eq 'CSK'
+Authorization: Basic Brijesh:user
 Content-Type: application/json
 Accept: application/json
 
@@ -87,5 +88,85 @@ Accept: application/json
 
 ### Patch Teams Call
 DELETE  http://localhost:4004/odata/v4/ipl/Teams('89323d6f-0893-42f9-a0ee-bc2f9d3ef6a0')
+Content-Type: application/json
+Accept: application/json
+
+###
+# GET Teams Call
+### 
+GET http://localhost:4004/ipl/Teams
+Authorization: Basic Brijesh:user
+Content-Type: application/json
+Accept: application/json
+
+###
+# Manage Team
+###
+GET http://localhost:4004/ipl/Teams
+Authorization: Basic TeamManager:user
+Content-Type: application/json
+Accept: application/json
+
+###
+# Create Team
+###
+POST http://localhost:4004/ipl/Teams
+Authorization: Basic TeamManager:user
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "Rajasthan Royals",
+    "shortCode": "RR"
+}
+
+###
+# Read a Matches
+###
+GET http://localhost:4004/ipl/Matches
+Authorization: Basic TeamManager:user
+Content-Type: application/json
+Accept: application/json
+
+###
+# Create a Matches as Team Manager
+###
+POST http://localhost:4004/ipl/Matches
+Authorization: Basic ScoreKeeper:user
+Content-Type: application/json
+Accept: application/json
+
+{
+    "team1_ID" : "11111111-1111-1111-1111-111111111111",  
+    "team2_ID" : "22222222-2222-2222-2222-222222222222"
+}
+
+###
+# Create a scores for matches
+###
+POST http://localhost:4004/ipl/PlayerScores
+Authorization: Basic ScoreKeeper:user
+Content-Type: application/json
+Accept: application/json
+
+{
+    "match_ID" : "9c7f86c8-00a5-45a2-a1b2-ebd53aeaaf02",  
+    "player_ID" : "aaaaaaaa-0001-0001-0001-aaaaaaaaaaaa",
+    "runsScored" : 50
+}
+
+###
+# GET a scores for Players as a Viewer
+###
+GET http://localhost:4004/ipl/PlayerScores
+Authorization: Basic Brijesh:user
+Content-Type: application/json
+Accept: application/json
+
+###
+# CAP Function : Get Match Summary
+###
+GET http://localhost:4004/ipl/getMatchSummary(matchId=9c7f86c8-00a5-45a2-a1b2-ebd53aeaaf02)
+Authorization: Basic Brijesh:user
 Content-Type: application/json
 Accept: application/json
