@@ -9,10 +9,17 @@
   "devDependencies": {
     "@cap-js/sqlite": "^2.4",
     "@sap/cds-dk": "^9",
-    "sqlite3": "^6.0.1"
+    "sqlite3": "^6.0.1",
+    "cds-plugin-ui5": "^0.17.0",
+    "rimraf": "^5.0.5",
+    "mbt": "^1.2.49"
   },
   "scripts": {
-    "start": "cds-serve"
+    "start": "cds-serve",
+    "watch-iplteam": "cds watch --open com.sap.ipl.teams.iplteam/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "undeploy": "cf undeploy caplivedemo --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1"
   },
   "cds": {
     "requires": {
@@ -34,7 +41,9 @@
             "Brijesh": {
               "name": "Brijesh",
               "password": "user",
-              "roles": ["IPLViewer"]
+              "roles": [
+                "IPLViewer"
+              ]
             },
             "TeamManager": {
               "name": "TeamManager",
@@ -47,7 +56,7 @@
             "ScoreKeeper": {
               "name": "ScoreKeeper",
               "password": "user",
-              "roles":[
+              "roles": [
                 "IPLScoreKeeper"
               ]
             }
@@ -61,5 +70,11 @@
       }
     }
   },
-  "private": true
+  "private": true,
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/iplteam"
+  ]
 }

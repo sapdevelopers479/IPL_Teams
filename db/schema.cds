@@ -10,14 +10,14 @@ using { cuid, managed } from '@sap/cds/common';
 // );
 
 entity Teams : cuid {
-  name      : String(100);
-  shortCode : String(3);
+  name      : String(100) @(title: '{i18n>teamName}');
+  shortCode : String(3) @(title: '{i18n>shortCode}');
   players   : Composition of many Players on players.team = $self;
 }
 
 entity Players : cuid {
-  name         : String(100);
-  jerseyNumber : Integer;
+  name         : String(100) @(title: '{i18n>playerName}');
+  jerseyNumber : Integer @(title: '{i18n>jerseyNumber}');
   team         : Association to Teams;
 }
 

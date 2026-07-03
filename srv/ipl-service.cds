@@ -6,6 +6,7 @@ service IPLService @(path: '/ipl', impl : 'srv/manage-match.js', requires:'authe
     {grant: 'READ', to: ['IPLViewer','IPLTeamManager']},
     {grant: ['CREATE','UPDATE','DELETE'], to: ['IPLTeamManager']},
   ]
+  @odata.draft.enabled: true
   entity Teams        as projection on ipl.Teams;
 
   @restrict:[
